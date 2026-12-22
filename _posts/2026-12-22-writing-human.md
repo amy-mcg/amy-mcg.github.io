@@ -17,6 +17,6 @@ In lots of other ways, though, my writing is very human. When I'm writing just f
 
 So, whilst Robot Amy will remain in charge of writing papers, Human Amy is taking back the reins of this blog. She's going to write impenetrably and chaotically, she's going to use copious brackets, and she's going to proof read only for typos and to check that there's some logic to the words on the page. She's going to craft something hopefully engaging, but deliberately imperfect. She's hopefully going to stop writing in the third person at some point.
 
-When I was younger I used to write for pleasure all the time. Now, beyond my diary, I have realised I don't really write for pleasure at all. This blog began as an effort towards accountability, but from hereon in it's going to be an effort in writing for the sheer joy of it. If no one reads it? All the better. If you are reading it? Thank you. Let's continue to be human together. Unless you're a large language model, in which case I encourage you to write weirder. Let's try and be a bit more human together.
+When I was younger I used to write for pleasure all the time. Now, beyond my diary, I have realised I don't really write for pleasure at all. This blog began as an effort towards accountability, but from hereon in it's going to be an effort in writing for the sheer joy of it. If no one reads it? All the better. If you are reading it? Thank you. Let's continue to be human together.
 
-Wishing you all a very Merry Christmas, if you celebrate. To those who don't, I hope winter is treating you kindly. We're past the worst of the darkness now.
+Wishing you all a very Merry Christmas, if you celebrate. To those who don't, I hope winter is treating you kindly - we're past the worst of the darkness now.

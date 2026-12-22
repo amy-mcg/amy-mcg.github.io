@@ -60,6 +60,24 @@
       overscroll-behavior: none;
     }
 
+    #hero_fun {
+    background: linear-gradient(
+        to bottom,
+        #654ea3 0px,
+        #eaafc8 1000px
+    );
+    background-color: #eaafc8;
+    background-repeat: no-repeat;
+    background-size: 100% 1000px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+    text-align: left;
+      }
+
    #hero1 { background: linear-gradient(to bottom, #654ea3, #eaafc8); }
 
     .btn-light {
@@ -81,7 +99,318 @@
       background: linear-gradient(to bottom, #eaafc8, #654ea3);
       height: 50px;
     }
-    
+
+      /* Research themes grid */
+
+            .themes-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+                margin-top: 30px;
+                margin-bottom: 30px;
+            }
+
+           .theme-box {
+                  border: 1px solid rgba(255, 255, 255, 0.4);
+                  border-radius: 8px;
+                  padding: 20px;
+                  background-color: rgba(101, 78, 163, 0.65);
+                  color: #FFFFFF;
+                  transition: background-color 0.2s ease;
+              }
+
+              .theme-box:hover {
+                  background-color: rgba(118, 95, 178, 0.8);
+              }
+
+              .theme-box[open] {
+                  background-color: rgba(118, 95, 178, 0.8);
+              }
+
+            /* Clickable theme headings */
+
+            .theme-box summary {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 24px;
+            align-items: center;
+            gap: 15px;
+            min-height: 70px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            color: #FFFFFF;
+            }
+
+            .theme-box summary::after {
+            content: "+";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1;
+            color: #FFFFFF;
+        }
+
+        .theme-box[open] summary::after {
+            content: "−";
+        }
+            /* Expanded content */
+
+            .theme-content {
+                margin-top: 15px;
+                line-height: 1.6;
+                color: #FFFFFF;
+            }
+
+            .theme-content p {
+                margin-bottom: 0;
+            }
+
+            /* Keyboard accessibility */
+
+            .theme-box summary:focus-visible {
+                outline: 2px solid #FFFFFF;
+                outline-offset: 5px;
+            }
+
+            /* Mobile layout */
+
+            @media (max-width: 768px) {
+                .themes-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+
+             /* Simple publication list */
+
+                .publication-list {
+                    margin-top: 20px;
+                    margin-bottom: 50px;
+                }
+
+                .publication-list p {
+                    padding: 14px 0;
+                    margin: 0;
+                    line-height: 1.7;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                    font-size: 0.95rem;
+                }
+
+                .publication-list p:last-child {
+                    border-bottom: none;
+                }
+
+                .publication-list a {
+                    color: #FFFFFF;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
+                .publication-list a:hover {
+                    color: #654EA3;
+                }
+
+                /* Collapsible publication sections */
+
+                .publication-dropdown {
+                    margin-bottom: 15px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+                }
+
+                /* Clickable headings */
+
+                .publication-dropdown summary {*    display: flex;
+                    align-items* center;
+                    justify-content: spac*-between;
+                    gap: 20px;
+                    paddi*g: 15px 0;
+                    font-size: 1.4rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    cursor: pointer;
+                    list-style: none;
+                }
+
+                /* Hide default marker */
+
+                .publication-dropdown summary::-webkit-details-marker {
+                    display: none;
+                }
+
+                /* Plus symbol */
+
+                .publication-dropdown summary::*fter {
+                    content: "+";
+                    flex:*0 0 24px;
+                    width: 24px;
+                    tex*-align: center;
+                    font-size: 24p*;
+                    font-weight: 400;
+                    line-h*ight: 1;
+                }
+
+                /* Minus when expanded */
+
+                .publication-dropdown[open] summary::after {
+                    content: "−";
+                }
+
+                /* Keyboard accessibility */
+
+                .publication-dropdown summary:f*cus-visible {
+                    outline: 2px sol*d #FFFFFF;
+                    outline-offset: 4*x;
+                }
+
+                /* Reduce spacing within expanded sections */
+
+                .publication-dropdown .publicat*on-list {
+                    margin-top: 0;
+                    m*rgin-bottom: 20px;
+                }
+
+                /* BLOG LIST */
+
+                .blog-list {
+                    margin-top: 30px;
+                    margin-bottom: 60px;
+                }
+
+                .blog-entry {
+                    padding: 22px 0;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                }
+
+                .blog-entry:last-child {
+                    border-bottom: none;
+                }
+
+                /* CLICKABLE POST TITLES */
+
+                .blog-post-trigger {
+                    display: block;
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                    background: transparent;
+                    color: #FFFFFF;
+                    text-align: left;
+                    cursor: pointer;
+                    font-family: inherit;
+                }
+
+                .blog-post-trigger:hover .blog-title {
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                }
+
+                .blog-post-trigger:focus-visible {
+                    outline: 2px solid #FFFFFF;
+                    outline-offset: 5px;
+                }
+
+                /* DATE */
+
+                .blog-date {
+                    display: block;
+                    font-size: 0.9rem;
+                    opacity: 0.8;
+                    margin-bottom: 6px;
+                }
+
+                /* TITLE */
+
+                .blog-title {
+                    display: block;
+                    font-size: 1.3rem;
+                    font-weight: 600;
+                    line-height: 1.4;
+                }
+
+                /* EXCERPT */
+
+                .blog-excerpt {
+                    margin-top: 10px;
+                    font-size: 0.95rem;
+                    line-height: 1.7;
+                }
+
+                .blog-excerpt p {
+                    margin-bottom: 0;
+                }
+
+                /* MODAL */
+
+                .blog-modal {
+                    background-color: #654EA3;
+                    color: #FFFFFF;
+                    border: 1px solid rgba(255, 255, 255, 0.4);
+                    border-radius: 10px;
+                    font-family: "Trirong", serif;
+                }
+
+                .blog-modal .modal-header {
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                    padding: 24px;
+                }
+
+                .blog-modal .modal-body {
+                    padding: 25px;
+                }
+
+                .blog-modal-date {
+                    font-size: 0.9rem;
+                    opacity: 0.8;
+                    margin-bottom: 25px;
+                }
+
+                .blog-modal-content {
+                    font-size: 1rem;
+                    line-height: 1.8;
+                }
+
+                .blog-modal-content p {
+                    margin-bottom: 1.5rem;
+                }
+
+                .blog-modal-content img {
+                    max-width: 100%;
+                    height: auto;
+                }
+
+                .blog-modal-content h2,
+                .blog-modal-content h3 {
+                    margin-top: 2rem;
+                    margin-bottom: 1rem;
+                }
+
+                .blog-permalink {
+                    margin-top: 35px;
+                    font-size: 0.9rem;
+                }
+
+                .blog-permalink a {
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
+                /* MOBILE */
+
+                @media (max-width: 768px) {
+                    .blog-modal .modal-body {
+                        padding: 20px;
+                    }
+
+                    .blog-title {
+                        font-size: 1.15rem;
+                    }
+                }
+                
   </style>
   <script type="application/ld+json">
   {
@@ -114,7 +443,7 @@
       <div class="collapse navbar-collapse" id="navbarNav">
        <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="/cv.html">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="/papers.html">Papers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/papers.html">Research</a></li>
           <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
         </ul>

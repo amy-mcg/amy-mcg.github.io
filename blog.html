@@ -4,19 +4,99 @@ title: Blog | Amy McGuire
 description: Fieldwork, mud, landscapes and other geographical goings-on from Amy McGuire.
 ---
 
- <div class="spacer"></div>
+<div class="spacer"></div>
 
-  <section id="hero1" class="hero">
+<section id="hero1" class="hero">
     <div class="container col-xxl-8 px-4 py-5">
         <div class="col-lg-12">
-          <div class="lead">
+
             <h1>Blog</h1>
-                <div class="box">
-                  {% for post in site.posts %}
-                      <h4><a href="{{ post.url }}">{{ post.date | date_to_string }} | {{ post.title }}</a></h4>
-                      {{ post.excerpt }}
-                  {% endfor %}
+            <div><h4>Some thoughts, loosely organised</h4>
+            <p>Welcome to my blog. I will sometimes post things here. I long for the days when the internet was small and weird, so this is my small and weird corner of it. I hope you enjoy your stay.</p></div>
+
+            <div class="blog-list">
+
+                {% for post in site.posts %}
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-{{ forloop.index }}">
+
+                        <span class="blog-date">
+                            {{ post.date | date_to_string }}
+                        </span>
+
+                        <span class="blog-title">
+                            {{ post.title }}
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        {{ post.excerpt }}
+                    </div>
+
                 </div>
-          </div>
+
+                {% endfor %}
+
+            </div>
+
         </div>
-  </section>
+    </div>
+</section>
+
+
+<!-- BLOG POST MODALS -->
+
+{% for post in site.posts %}
+
+<div
+    class="modal fade"
+    id="post-{{ forloop.index }}"
+    tabindex="-1"
+    aria-labelledby="post-title-{{ forloop.index }}"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-{{ forloop.index }}">
+                    {{ post.title }}
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    {{ post.date | date_to_string }} · {{ post.author }}
+                </p>
+
+                <div class="blog-modal-content">
+                    {{ post.content }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}

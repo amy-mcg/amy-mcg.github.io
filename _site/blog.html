@@ -60,6 +60,24 @@
       overscroll-behavior: none;
     }
 
+    #hero_fun {
+    background: linear-gradient(
+        to bottom,
+        #654ea3 0px,
+        #eaafc8 1000px
+    );
+    background-color: #eaafc8;
+    background-repeat: no-repeat;
+    background-size: 100% 1000px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+    text-align: left;
+      }
+
    #hero1 { background: linear-gradient(to bottom, #654ea3, #eaafc8); }
 
     .btn-light {
@@ -81,7 +99,318 @@
       background: linear-gradient(to bottom, #eaafc8, #654ea3);
       height: 50px;
     }
-    
+
+      /* Research themes grid */
+
+            .themes-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+                margin-top: 30px;
+                margin-bottom: 30px;
+            }
+
+           .theme-box {
+                  border: 1px solid rgba(255, 255, 255, 0.4);
+                  border-radius: 8px;
+                  padding: 20px;
+                  background-color: rgba(101, 78, 163, 0.65);
+                  color: #FFFFFF;
+                  transition: background-color 0.2s ease;
+              }
+
+              .theme-box:hover {
+                  background-color: rgba(118, 95, 178, 0.8);
+              }
+
+              .theme-box[open] {
+                  background-color: rgba(118, 95, 178, 0.8);
+              }
+
+            /* Clickable theme headings */
+
+            .theme-box summary {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 24px;
+            align-items: center;
+            gap: 15px;
+            min-height: 70px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            color: #FFFFFF;
+            }
+
+            .theme-box summary::after {
+            content: "+";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1;
+            color: #FFFFFF;
+        }
+
+        .theme-box[open] summary::after {
+            content: "−";
+        }
+            /* Expanded content */
+
+            .theme-content {
+                margin-top: 15px;
+                line-height: 1.6;
+                color: #FFFFFF;
+            }
+
+            .theme-content p {
+                margin-bottom: 0;
+            }
+
+            /* Keyboard accessibility */
+
+            .theme-box summary:focus-visible {
+                outline: 2px solid #FFFFFF;
+                outline-offset: 5px;
+            }
+
+            /* Mobile layout */
+
+            @media (max-width: 768px) {
+                .themes-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+
+             /* Simple publication list */
+
+                .publication-list {
+                    margin-top: 20px;
+                    margin-bottom: 50px;
+                }
+
+                .publication-list p {
+                    padding: 14px 0;
+                    margin: 0;
+                    line-height: 1.7;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                    font-size: 0.95rem;
+                }
+
+                .publication-list p:last-child {
+                    border-bottom: none;
+                }
+
+                .publication-list a {
+                    color: #FFFFFF;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
+                .publication-list a:hover {
+                    color: #654EA3;
+                }
+
+                /* Collapsible publication sections */
+
+                .publication-dropdown {
+                    margin-bottom: 15px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+                }
+
+                /* Clickable headings */
+
+                .publication-dropdown summary {*    display: flex;
+                    align-items* center;
+                    justify-content: spac*-between;
+                    gap: 20px;
+                    paddi*g: 15px 0;
+                    font-size: 1.4rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    cursor: pointer;
+                    list-style: none;
+                }
+
+                /* Hide default marker */
+
+                .publication-dropdown summary::-webkit-details-marker {
+                    display: none;
+                }
+
+                /* Plus symbol */
+
+                .publication-dropdown summary::*fter {
+                    content: "+";
+                    flex:*0 0 24px;
+                    width: 24px;
+                    tex*-align: center;
+                    font-size: 24p*;
+                    font-weight: 400;
+                    line-h*ight: 1;
+                }
+
+                /* Minus when expanded */
+
+                .publication-dropdown[open] summary::after {
+                    content: "−";
+                }
+
+                /* Keyboard accessibility */
+
+                .publication-dropdown summary:f*cus-visible {
+                    outline: 2px sol*d #FFFFFF;
+                    outline-offset: 4*x;
+                }
+
+                /* Reduce spacing within expanded sections */
+
+                .publication-dropdown .publicat*on-list {
+                    margin-top: 0;
+                    m*rgin-bottom: 20px;
+                }
+
+                /* BLOG LIST */
+
+                .blog-list {
+                    margin-top: 30px;
+                    margin-bottom: 60px;
+                }
+
+                .blog-entry {
+                    padding: 22px 0;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                }
+
+                .blog-entry:last-child {
+                    border-bottom: none;
+                }
+
+                /* CLICKABLE POST TITLES */
+
+                .blog-post-trigger {
+                    display: block;
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                    background: transparent;
+                    color: #FFFFFF;
+                    text-align: left;
+                    cursor: pointer;
+                    font-family: inherit;
+                }
+
+                .blog-post-trigger:hover .blog-title {
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                }
+
+                .blog-post-trigger:focus-visible {
+                    outline: 2px solid #FFFFFF;
+                    outline-offset: 5px;
+                }
+
+                /* DATE */
+
+                .blog-date {
+                    display: block;
+                    font-size: 0.9rem;
+                    opacity: 0.8;
+                    margin-bottom: 6px;
+                }
+
+                /* TITLE */
+
+                .blog-title {
+                    display: block;
+                    font-size: 1.3rem;
+                    font-weight: 600;
+                    line-height: 1.4;
+                }
+
+                /* EXCERPT */
+
+                .blog-excerpt {
+                    margin-top: 10px;
+                    font-size: 0.95rem;
+                    line-height: 1.7;
+                }
+
+                .blog-excerpt p {
+                    margin-bottom: 0;
+                }
+
+                /* MODAL */
+
+                .blog-modal {
+                    background-color: #654EA3;
+                    color: #FFFFFF;
+                    border: 1px solid rgba(255, 255, 255, 0.4);
+                    border-radius: 10px;
+                    font-family: "Trirong", serif;
+                }
+
+                .blog-modal .modal-header {
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                    padding: 24px;
+                }
+
+                .blog-modal .modal-body {
+                    padding: 25px;
+                }
+
+                .blog-modal-date {
+                    font-size: 0.9rem;
+                    opacity: 0.8;
+                    margin-bottom: 25px;
+                }
+
+                .blog-modal-content {
+                    font-size: 1rem;
+                    line-height: 1.8;
+                }
+
+                .blog-modal-content p {
+                    margin-bottom: 1.5rem;
+                }
+
+                .blog-modal-content img {
+                    max-width: 100%;
+                    height: auto;
+                }
+
+                .blog-modal-content h2,
+                .blog-modal-content h3 {
+                    margin-top: 2rem;
+                    margin-bottom: 1rem;
+                }
+
+                .blog-permalink {
+                    margin-top: 35px;
+                    font-size: 0.9rem;
+                }
+
+                .blog-permalink a {
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
+                /* MOBILE */
+
+                @media (max-width: 768px) {
+                    .blog-modal .modal-body {
+                        padding: 20px;
+                    }
+
+                    .blog-title {
+                        font-size: 1.15rem;
+                    }
+                }
+                
   </style>
   <script type="application/ld+json">
   {
@@ -114,7 +443,7 @@
       <div class="collapse navbar-collapse" id="navbarNav">
        <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="/cv.html">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="/papers.html">Papers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/papers.html">Research</a></li>
           <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
         </ul>
@@ -122,59 +451,1040 @@
     </div>
   </nav>
 
- <div class="spacer"></div>
+<div class="spacer"></div>
 
-  <section id="hero1" class="hero">
+<section id="hero1" class="hero">
     <div class="container col-xxl-8 px-4 py-5">
         <div class="col-lg-12">
-          <div class="lead">
+
             <h1>Blog</h1>
-                <div class="box">
-                  
-                      <h4><a href="/2026/08/21/wildness.html">21 Aug 2026 | Ecological Restoration and Other Tangents</a></h4>
-                      <p>As summer draws to a close, I thought it would be a good time to update you on a fun tangent that I’ve been exploring, inspired by a workshop I attended in May at the University of Glasgow.</p>
+            <div><h4>Some thoughts, loosely organised</h4>
+            <p>Welcome to my blog. I will sometimes post things here. I long for the days when the internet was small and weird, so this is my small and weird corner of it. I hope you enjoy your stay.</p></div>
+
+            <div class="blog-list">
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-1">
+
+                        <span class="blog-date">
+                            22 Dec 2026
+                        </span>
+
+                        <span class="blog-title">
+                            Writing Like a Human
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>I have always struggled with my writing style. I blame the fact I spent my teenage years compulsively reading Jane Austen, which means my brain works almost entirely in subordinate clauses. I also blame the autism, which means that the connections I think are obvious are not at all apparent to the reader.</p>
 
 
-                  
-                      <h4><a href="/2026/06/24/EPMA.html">24 Jun 2026 | A closer look: electron microprobe analysis in tephrochronology</a></h4>
-                      <p>Once again, I have failed in my very important mission of actively maintaining a blog. In my defence, I have been away for three weeks this last month, and I am in the middle of moving house, which I have (ridiculously) decided to do amidst a heatwave. The last month has been, however, unbelievably intellectually stimulating and rewarding, so I’m excited to start updating you on that. As I have been on three separate trips, I think I will try and cover them, and my subsequent thoughts, across the next three months, assuming that I learn to keep to a schedule.</p>
+                    </div>
 
-
-                  
-                      <h4><a href="/2026/04/30/getting-on.html">30 Apr 2026 | All geography is political, some geography is just quieter about it (and maybe it shouldn't be)</a></h4>
-                      <p>So, just when I was starting to get back up this month, the universe has said “no, Amy, not today”, and my aunt died. In fact, I write this blog post on the train back to Southampton to attend her funeral. So I once again have not had the brilliantly productive month I had planned. This means, once again, we have a slightly rogue blog post just on something I’ve been thinking about. Which is, with the local elections coming up, my politics, and how it embodies everything I am, and everything I do.</p>
-
-
-                  
-                      <h4><a href="/2026/03/10/flight-free.html">10 Mar 2026 | Why I choose not to fly</a></h4>
-                      <p>As an academic who studies past climate change, I spend a lot of time thinking about how environments shift, how societies adapt, and how the smallest changes can ripple outward over centuries. Somewhere along the way, that professional curiosity became something more personal. It began to shape the practical choices I make—how I live, how I move, how I travel.</p>
-
-
-                  
-                      <h4><a href="/2026/01/31/lab-life.html">31 Jan 2026 | The tedious business in which I am currently consumed</a></h4>
-                      <p>This month I figured I’d write about something a bit different. Where the previous entry was about framing the big questions (why sea ice matters, and why we should care about its past behaviour etc etc.) this one makes space for the sheer amount of grift that allows me to contribute something meaningful in our attempt to answer those questions. It is about methods, patience, and the uncomfortable (and, in reality, quite boring) reality that much of science happens slowly, incrementally, and largely out of sight.</p>
-
-
-                  
-                      <h4><a href="/2026/01/07/sea-ice.html">07 Jan 2026 | Sea ice in the global climate system</a></h4>
-                      <p>Finally, a blog post about science! It is rather late, so apologies for that, but it <em>was</em> Christmas and I had parties to attend, cricket to be disappointed by, cheese to eat, and darts to watch. I’m here now-let’s see if it was worth the wait.</p>
-
-
-                  
-                      <h4><a href="/2025/11/19/life-obstacles.html">19 Nov 2025 | Life and other obstacles</a></h4>
-                      <p>I wish this second update was a more cheerful one, filled with exciting adventures and collaborations. That update, however much I long to write it, would not be the truth of this month. The truth of this month, and last month actually (although I wasn’t ready to write about it yet), is far more painful.</p>
-
-
-                  
-                      <h4><a href="/2025/10/23/my-summer-off.html">23 Oct 2025 | On precarity and perspective</a></h4>
-                      <p>I have now been a research fellow at the University of Manchester for twenty-three days. They have been full days: a great deal has happened, and yet they have passed remarkably quickly. Earlier this week, I attended the induction for my fellowship cohort, where it was made clear—gently but unmistakably—that this pace is unlikely to slow. As in most areas of academic life, momentum tends to be self-perpetuating.</p>
-
-
-                  
                 </div>
-          </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-2">
+
+                        <span class="blog-date">
+                            28 Oct 2026
+                        </span>
+
+                        <span class="blog-title">
+                            Hunting for invisible volcanic ash in the Arctic: two Applied Study projects
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>What can a few microscopic shards of volcanic glass tell us about the history of the Arctic?</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-3">
+
+                        <span class="blog-date">
+                            21 Aug 2026
+                        </span>
+
+                        <span class="blog-title">
+                            Ecological Restoration and Other Tangents
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>As summer draws to a close, I thought it would be a good time to update you on a fun tangent that I’ve been exploring, inspired by a workshop I attended in May at the University of Glasgow.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-4">
+
+                        <span class="blog-date">
+                            24 Jun 2026
+                        </span>
+
+                        <span class="blog-title">
+                            A closer look: electron microprobe analysis in tephrochronology
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>Once again, I have failed in my very important mission of actively maintaining a blog. In my defence, I have been away for three weeks this last month, and I am in the middle of moving house, which I have (ridiculously) decided to do amidst a heatwave. The last month has been, however, unbelievably intellectually stimulating and rewarding, so I’m excited to start updating you on that. As I have been on three separate trips, I think I will try and cover them, and my subsequent thoughts, across the next three months, assuming that I learn to keep to a schedule.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-5">
+
+                        <span class="blog-date">
+                            30 Apr 2026
+                        </span>
+
+                        <span class="blog-title">
+                            All geography is political, some geography is just quieter about it (and maybe it shouldn't be)
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>So, just when I was starting to get back up this month, the universe has said “no, Amy, not today”, and my aunt died. In fact, I write this blog post on the train back to Southampton to attend her funeral. So I, once again, have not had the brilliantly productive month I had planned. This means, once again, we have a slightly rogue blog post just on something I’ve been thinking about. Which is, with the local elections coming up, my politics, and how it embodies everything I am, and everything I do.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-6">
+
+                        <span class="blog-date">
+                            10 Mar 2026
+                        </span>
+
+                        <span class="blog-title">
+                            Why I choose not to fly
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>As an academic who studies past climate change, I spend a lot of time thinking about our changing planet. Somewhere along the way, it began to shape the practical choices I make. How I live, how I move, how I travel. One of the more visible decisions I’ve made is choosing not to fly. A decision which, to my absolute amazement, I made almost 10 years ago!</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-7">
+
+                        <span class="blog-date">
+                            31 Jan 2026
+                        </span>
+
+                        <span class="blog-title">
+                            The tedious business in which I am currently consumed
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>This month I figured I’d write about something a bit different. Where the previous entry was about framing the big questions (why sea ice matters, and why we should care about its past behaviour etc etc.) this one makes space for the sheer amount of grift that allows me to contribute something meaningful in our attempt to answer those questions. It is about methods, patience, and the uncomfortable (and, in reality, quite boring) reality that much of science happens slowly, incrementally, and largely out of sight.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-8">
+
+                        <span class="blog-date">
+                            07 Jan 2026
+                        </span>
+
+                        <span class="blog-title">
+                            Sea ice in the global climate system
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>Finally, a blog post about science! It is rather late, so apologies for that, but it <em>was</em> Christmas and I had parties to attend, cricket to be disappointed by, cheese to eat, and darts to watch. I’m here now-let’s see if it was worth the wait.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-9">
+
+                        <span class="blog-date">
+                            19 Nov 2025
+                        </span>
+
+                        <span class="blog-title">
+                            Life and other obstacles
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>I wish this second update was a more cheerful one, filled with exciting adventures and collaborations. That update, however much I long to write it, would not be the truth of this month. The truth of this month, and last month actually (although I wasn’t ready to write about it yet), is far more painful.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="blog-entry">
+
+                    <button
+                        type="button"
+                        class="blog-post-trigger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#post-10">
+
+                        <span class="blog-date">
+                            23 Oct 2025
+                        </span>
+
+                        <span class="blog-title">
+                            On precarity and perspective
+                        </span>
+
+                    </button>
+
+                    <div class="blog-excerpt">
+                        <p>I have now been a research fellow at the University of Manchester for twenty-three days. They have been full days: a great deal has happened, and yet they have passed remarkably quickly. Earlier this week, I attended the induction for my fellowship cohort, where it was made clear—gently but unmistakably—that this pace is unlikely to slow. As in most areas of academic life, momentum tends to be self-perpetuating.</p>
+
+
+                    </div>
+
+                </div>
+
+                
+
+            </div>
+
         </div>
-  </section>
+    </div>
+</section>
+
+
+<!-- BLOG POST MODALS -->
+
+
+
+<div
+    class="modal fade"
+    id="post-1"
+    tabindex="-1"
+    aria-labelledby="post-title-1"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-1">
+                    Writing Like a Human
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    22 Dec 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>I have always struggled with my writing style. I blame the fact I spent my teenage years compulsively reading Jane Austen, which means my brain works almost entirely in subordinate clauses. I also blame the autism, which means that the connections I think are obvious are not at all apparent to the reader.</p>
+
+<p>Sometimes, in my more generous moments, I think my slightly chaotic way of communicating through the written word is charming, but I also acknowledge it’s not particularly accessible. So I have always tried to, at least in my science, write in a way that is clear and direct. I keep my sentences short where possible, and try to shape them so that you don’t require a deep understanding of the English language to follow my logic. Amusingly, the way I write science is by becoming a character I call <em>Robot Amy</em>. Robot Amy knows how to communicate simply and efficiently. Sometimes human Amy (with her love of an aside) gets in her way, but for the most part she does her job well.</p>
+
+<p>In recent years, Robot Amy has broken into the rest of my writing. I’m always worried about how people might read my work, and engage with it, and how easy that engagement might be. So I try and write in a way that anyone can follow. But I’m starting to think I shouldn’t. At least not always.</p>
+
+<p>We live in an age where large language models can produce mounds of text in a heartbeat. They can speak to almost any subject, and whilst they might not capture all of the nuance an expert might convey (it is, after all, just a magic calculator that simply regurgitates all of human knowledge), they can write clearly and effectively. The problem? They all write in exactly the same way. In the last paragraph I began a sentence with the word ‘but’ because that is how my brain began that sentence. An LLM could <strong>never</strong>.</p>
+
+<p>In lots of ways my writing can seem a bit AI-generated. I actually know how to correctly use an en-dash, even if I don’t generally use them in this blog (I write this blog in markdown and heaven knows how I’m meant to render one here). I tend to use rhetorical questions, because that’s how my silly little brain works. I write in groups of three because my secondary school English teacher told me I’m meant to.</p>
+
+<p>In lots of other ways, though, my writing is very human. When I’m writing just for the sheer joy of it? It’s chaotic, and it’s meandering, and I used to hate it because I’ve had a lifetime of being told it’s impenetrable. In this day and age, however, maybe there’s something quite beautiful in that. Maybe the clunkiness, the sharp edges of my writing, is how you know that these words came out of my brain, that I thought of them myself. Maybe the fact the prose doesn’t flow perfectly is the point? A tiny act of resistance against the banality of generative-AI.</p>
+
+<p>So, whilst Robot Amy will remain in charge of writing papers, Human Amy is taking back the reins of this blog. She’s going to write impenetrably and chaotically, she’s going to use copious brackets, and she’s going to proof read only for typos and to check that there’s some logic to the words on the page. She’s going to craft something hopefully engaging, but deliberately imperfect. She’s hopefully going to stop writing in the third person at some point.</p>
+
+<p>When I was younger I used to write for pleasure all the time. Now, beyond my diary, I have realised I don’t really write for pleasure at all. This blog began as an effort towards accountability, but from hereon in it’s going to be an effort in writing for the sheer joy of it. If no one reads it? All the better. If you are reading it? Thank you. Let’s continue to be human together.</p>
+
+<p>Wishing you all a very Merry Christmas, if you celebrate. To those who don’t, I hope winter is treating you kindly - we’re past the worst of the darkness now.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-2"
+    tabindex="-1"
+    aria-labelledby="post-title-2"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-2">
+                    Hunting for invisible volcanic ash in the Arctic: two Applied Study projects
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    28 Oct 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>What can a few microscopic shards of volcanic glass tell us about the history of the Arctic?</p>
+
+<p>In 2026 I’m offering <strong>two Applied Study projects</strong> for students interested in getting hands-on experience of laboratory-based research into past climate change. Both involve searching sediment cores for <em>cryptotephra</em>: tiny particles of volcanic ash that are invisible to the naked eye.</p>
+
+<p>The projects use sediments that are currently sitting in the fridges in the SEED Labs, waiting to be explored. One project will work on <strong>lake sediments from Greenland</strong>; the other will investigate <strong>marine sediments from the Arctic Ocean</strong>.</p>
+
+<h2 id="project-1-cryptotephra-in-greenland-lake-sediments">Project 1: Cryptotephra in Greenland lake sediments</h2>
+
+<p>Lakes gradually accumulate sediment, building up archives of past environmental change. This particular lake, on Disko Island, records a fascinating history of sea-level rise and climate change during what we think is the Holocene. The problem is, we don’t know exactly when this sediment was deposited.</p>
+
+<p>The good news is that the sediments may contain microscopic traces of volcanic eruptions which can be used to work out the age of the sequence.</p>
+
+<p>This project will search for these cryptotephra layers. Finding them could provide valuable chronological markers within the lake record and, where the same tephra can be identified elsewhere, help us correlate environmental records from different locations, such as the Greenland ice core records.</p>
+
+<h2 id="project-2-cryptotephra-in-arctic-ocean-sediments">Project 2: Cryptotephra in Arctic Ocean sediments</h2>
+
+<p>The second project takes the same detective work offshore, searching for cryptotephra in marine sediment from the Arctic Ocean. The Arctic Ocean is an extremely important component of our global climate system, but marine sediments from this region are notoriously challenging to date!</p>
+
+<p>Finding volcanic ash in these sediments could provide new chronological markers for Arctic marine records. Ultimately, identifying the same tephra in marine and terrestrial archives offers the possibility of directly linking records of environmental change from different parts of the Arctic.</p>
+
+<h2 id="what-will-you-actually-do">What will you actually do?</h2>
+
+<p>Both projects will be predominantly laboratory based. You’ll work hands-on with the sediments and learn how to:</p>
+
+<ul>
+  <li><strong>prepare sediment samples</strong></li>
+  <li><strong>examine material under the microscope</strong></li>
+  <li><strong>identify potential volcanic glass shards</strong></li>
+  <li><strong>build a dataset recording the presence and abundance of potential cryptotephra</strong></li>
+</ul>
+
+<p>You don’t need previous experience of cryptotephra or specialist laboratory techniques. <strong>All training will be provided.</strong></p>
+
+<p>Along the way, you’ll gain practical experience of Quaternary sediment analysis, microscopy, careful laboratory working, data recording, and scientific interpretation.</p>
+
+<p>Importantly, this is a real research problem rather than a practical with a predetermined answer: <strong>we don’t yet know what we’ll find.</strong></p>
+
+<h2 id="what-happens-if-we-find-tephra">What happens if we find tephra?</h2>
+
+<p>There is an added incentive: <strong>if we find tephra, the project will include a funded research trip to the University of Cambridge</strong> to take the work to its next stage.</p>
+
+<p>So, if you like the idea of working with real Arctic sediments, learning new laboratory skills and hunting for evidence of volcanic eruptions that may consist of only a handful of microscopic glass shards, either project could be for you.</p>
+
+<p><strong>Interested in hunting for cryptotephra? <a href="mailto:amy.mcguire@manchester.ac.uk">Get in touch by email</a> to chat about either project.</strong> If you’d like to read a little before jumping in, I’d recommend <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/jqs.2766">this paper</a>. I’m excited to hear from you!</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-3"
+    tabindex="-1"
+    aria-labelledby="post-title-3"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-3">
+                    Ecological Restoration and Other Tangents
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    21 Aug 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>As summer draws to a close, I thought it would be a good time to update you on a fun tangent that I’ve been exploring, inspired by a workshop I attended in May at the University of Glasgow.</p>
+
+<p>The workshop, titled <em>Into the Wild</em>, sought to bring together conservation and restoration practitioners with academics working in broadly adjacent fields, primarily archaeologists working on the reconstruction of past landscapes. It was a wonderful couple of days in which I learnt an awful lot, and which really got me thinking about my work, its potential utility, and how I might undertake meaningful science going forward. Because, however much my current fellowship and research direction might be focused on palaeoclimate and the precise dating of sediment records, I am still a palaeoecologist, even if I’m currently not a practising one!</p>
+
+<p>What I loved most about the workshop was its focus on something I had not taken the time to consider before: what (or who!) are we restoring for?</p>
+
+<p>We had fascinating discussions on the role of humans in the landscape, access to wilderness, and how nature restoration could be better supported through policy. I guess this is the advantage of working with archaeologists: their focus will always come back to the people who occupy a landscape, rather than the somewhat sterile landscapes I often envision with my geographical head on. It’s wonderful to spend time around people who view the world differently, and I was reminded that I should probably do this more often.</p>
+
+<p>The big thing I have been thinking about ever since is England. My dad is from the wild west coast of Ireland, and because the Donegal countryside was the setting for all my happy childhood summers, that’s probably my favourite bit of wild. It’s not particularly wild, but it’s certainly wilder than, or at least a very different kind of wild from, anything that exists in England.</p>
+
+<p>England’s landscapes, even the slightly more feral ones, are lived-in landscapes. The shape of England means it has very few peninsular hinterlands, and so wilderness has very little room to exist.</p>
+
+<p>Where there is wilderness, it is often either heavily industrialised (e.g. the Peak District) or militarised (e.g. Dartmoor).</p>
+
+<p>The climate is changing, and ecosystems are under greater pressure than at any point in recent history. There is already quite a bit of evidence that more biodiverse ecosystems are often more resilient ones. The basic idea is that diversity provides a kind of ecological insurance: when drought, disease, flooding, or other disturbances occur, different species respond in different ways, making it less likely that an ecosystem will lose its ability to function altogether. That does not necessarily mean that landscapes become more resilient simply because humans step back from them.</p>
+
+<p>Some of England’s most species-rich habitats are the product of centuries of human management. But it does suggest that restoring complexity, diversity, and ecological processes may help create landscapes that are better able to cope with the uncertainties of a changing climate. Thus, as researchers, we have an important role to play in defining what a ‘wilder’ England might look like, and in ensuring that it makes our natural environment more resilient.</p>
+
+<p>Yet the big thing that has stayed with me throughout this summer is that, whilst I believe it is extremely important that England becomes wilder, I am less certain about how that change should happen. I wonder whether the ways in which England is currently becoming wilder will make access to nature more equitable, or whether they will exclude people from it.</p>
+
+<p>Because once we start asking who nature is for, we inevitably find ourselves asking who England is for as well.</p>
+
+<p>I think, ultimately, the question is not just one of conservation, rewilding, and restoration, but also one of equality, justice, and, as I have recently made the first tentative steps towards applying this word to my science, socialism.</p>
+
+<p>If, as scientists, we are laying the groundwork for a wilder England, we must also lay the groundwork for a fairer one.</p>
+
+<p>Anyway, thanks to all who attended <em>Into the Wild</em>. I found it absolutely fascinating, and I can’t wait to see where all the amazing ideas presented, discussed, and seeded there go.</p>
+
+<p>I’ll see you next month, or maybe the month after.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-4"
+    tabindex="-1"
+    aria-labelledby="post-title-4"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-4">
+                    A closer look: electron microprobe analysis in tephrochronology
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    24 Jun 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>Once again, I have failed in my very important mission of actively maintaining a blog. In my defence, I have been away for three weeks this last month, and I am in the middle of moving house, which I have (ridiculously) decided to do amidst a heatwave. The last month has been, however, unbelievably intellectually stimulating and rewarding, so I’m excited to start updating you on that. As I have been on three separate trips, I think I will try and cover them, and my subsequent thoughts, across the next three months, assuming that I learn to keep to a schedule.</p>
+
+<p>So, at the end of May, I went back to Cambridge to use the Electron Probe Micro Analyser (henceforth EPMA) in the Department of Earth Science. The machine, run by the unbelievably excellent Dr Iris Buisman, is one I used during my PhD, so it was nice to return to my old haunts and fire some electron beams at some glass shards. And I guess I should explain why…</p>
+
+<p>Tephrochronology often begins in the field and the laboratory - a subtle hint of ash in an outcrop/section or a core, or a barely-there peak in glass shard counts. The real work of turning that horizon into a robust time marker, however, happens at the microprobe. EPMA provides the geochemical “fingerprint” that allows us to correlate tephra layers across sites, regions, and archives with confidence.</p>
+
+<p>Put simply, EPMA measures the elemental composition of individual volcanic glass shards. These shards, typically only tens of microns across, retain the melt composition of the magma at the moment of eruption. Because many eruptions produce compositionally distinctive glasses, this chemistry can be used to link dispersed tephra horizons back to specific volcanic events. In practice, this is what transforms a cryptic ash layer into a precise chronological tie-point.</p>
+
+<p>The process is technically demanding but conceptually straightforward. After isolating shards (often through density separation and careful picking under a microscope, an unfathomably tedious process) they are mounted in resin, polished to expose internal surfaces, and coated to ensure conductivity. Under the microprobe, a focused electron beam excites atoms within the glass, producing characteristic X-rays. Measuring these X-rays allows us to quantify the abundance of major and minor elements such as Si, Al, Fe, Ca, Na, K, and Ti.</p>
+
+<p>What makes EPMA particularly valuable for tephrochronology is its scale and precision. We analyse individual shards rather than bulk samples, which means we can detect mixed populations, assess compositional variability, and avoid the averaging effects that obscure correlations. This is especially important in cryptotephra work, where shards are sparse and potentially derived from multiple sources. Careful analytical protocols—low beam currents, defocused beams, and short counting times—are essential to minimise alkali migration and preserve data quality. Even then, the data require considered filtering and normalisation.</p>
+
+<p>The resulting geochemical dataset is the basis for correlation. In many cases, simple bivariate plots (for example, FeO versus CaO, or K2O versus TiO2) are sufficient to distinguish between candidate eruptions. Where compositions overlap more closely, multivariate approaches and comparison with well-curated reference datasets become necessary. Here, the strength of tephrochronology lies not just in the analysis itself, but in the collective effort to build regional and global geochemical frameworks. Databases of well-characterised tephras allow new analyses to be placed within a broader context, strengthening or, occasionally, challenging existing correlations.</p>
+
+<p>Nothing is perfect in science, however, so it is worth acknowledging the limits of EPMA. Major element chemistry alone does not always uniquely identify an eruption, particularly in volcanic systems that produce compositionally similar magmas over time. Analytical uncertainties, inter-laboratory offsets, and natural glass heterogeneity all introduce ambiguity. For this reason, EPMA is most powerful when combined with additional lines of evidence: stratigraphic position, shard morphology, grain size distributions, and, where possible, trace element or isotopic data. In many projects, EPMA provides the essential first pass—rapid, relatively accessible, and highly informative—before more specialised analyses are deployed.</p>
+
+<p>In tephrochronological applications, these geochemical fingerprints underpin a wide range of scientific questions. They allow synchronisation of marine, terrestrial, and ice-core records; testing of leads and lags in climate responses; and the construction of independent age models in settings where other dating methods are limited. The ability to correlate a thin layer of ash across hundreds or thousands of kilometres remains one of the most powerful tools at our disposal as Quaternary researchers.</p>
+
+<p>There is also a practical dimension. Standardisation (both in analytical conditions and in data sharing) is critical here, particularly for projects that aim to integrate results from multiple laboratories. So much work has been done to standardise these approaches, and I’m excited to begin applying these in my own work. I have, because of the nature of PostDoc life, been out of the tephra game for a couple of years, so need to catch up.</p>
+
+<p>Ultimately, electron microprobe analysis is more than an analytical step. It is the point at which microscopic material becomes chronologically meaningful. When done carefully, EPMA allows us to move from “this looks like ash” to “this is the same eruption observed elsewhere, at a known time,” which is ultimately what tephrochronology is for.</p>
+
+<p>Anyway, thanks for having me, Iris, hopefully I’ll be back soon!</p>
+
+<p>I’ll see you next month.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-5"
+    tabindex="-1"
+    aria-labelledby="post-title-5"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-5">
+                    All geography is political, some geography is just quieter about it (and maybe it shouldn't be)
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    30 Apr 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>So, just when I was starting to get back up this month, the universe has said “no, Amy, not today”, and my aunt died. In fact, I write this blog post on the train back to Southampton to attend her funeral. So I, once again, have not had the brilliantly productive month I had planned. This means, once again, we have a slightly rogue blog post just on something I’ve been thinking about. Which is, with the local elections coming up, my politics, and how it embodies everything I am, and everything I do.</p>
+
+<p>I am a socialist, and I carry that commitment into how I do science. Not as a slogan, and not always loudly (although sometimes loudly, if strikes are afoot), but in the everyday decisions that shape who gets access to knowledge, whose labour is valued, and how benefits and costs are distributed. In scientific, particularly lab-based, research these choices are often framed as technical or administrative. I think it matters that we recognise them as inherently political, and demanding acknowledgement.</p>
+
+<p>Research does not happen in a vacuum, and whilst the time periods I study are not inherently political as humanity was a few lads (and lasses!) hanging out in small communities, the time period I am studying <em>in</em> absolutely is. Therefore, it matters to me that I, and my peers, remember knowledge is a collective good, produced through social labour, and it should be governed in ways that minimise exclusion and exploitation. Science is often spoken of as neutral or universal, but its institutions are anything but. Publish‑or‑perish cultures, supposedly flat hierarchies that are full of secret tiers, and closed data infrastructures reward accumulation by individuals and organisations that already have resources. Practising socialism within science therefore looks less like grand gestures and more like resisting, where possible, logics of enclosure and scarcity.</p>
+
+<p>One expression of this is a strong commitment to open data and open methods. Environmental data are typically produced using public funds and through the diligent and ceaseless work of technicians, students, assistants, and communities who are rarely credited as knowledge producers. Keeping those data locked behind paywalls or informal gatekeeping reproduces inequality under the guise of quality control. Openness is not a panacea—there are real issues around misuse, misinterpretation, and extractive re‑analysis—but treating openness as a default shifts the burden of justification. The question becomes not “why share?” but “what harms might sharing cause, and how can they be mitigated?”. That is a more honest starting point.</p>
+
+<p>A second, and harder, practice concerns labour. Academia routinely relies on unpaid or underpaid work: short‑term contracts, casual teaching, “opportunities” that substitute for wages, and an expectation that care, mentoring, and diversity work will be absorbed invisibly. As a socialist, I try to resist benefiting from that exploitation. Where I can, I pay research assistants properly, budget for their time rather than treating enthusiasm as compensation, and push back against norms that present precarity as a rite of passage. I do not pretend this resolves structural problems. It does, however, make visible that labour has a cost, and that choosing not to pay it is still a choice.</p>
+
+<p>Supporting scholars from non‑typical backgrounds is also fundamental. Academia often attributes inequality to individual deficit. Confidence, polish, and networking are seen as skills that can be learned, rather than another way of entrenching structural barriers shaped by class, race, disability, caring responsibilities, or migration status. I would not have got to where I am today (and I’ll remind you here that I am still not permanently employed, but I feel blessed to have a 3-year contract that provides something close to stability), without a lot of luck, and an infinite amount of support and patience.</p>
+
+<p>Practising socialism and benevolence are not the same thing, but often look similar in practice if we think carefully about working towards a redistribution of risk and opportunity. That might mean sharing data that took time to collect, putting time and effort into activities that might not result in classical academic markers of success (I put a great deal of time into training others, for example) or being explicit about the informal rules that are often left implicit. These are small acts, but they require time and effort, and are only a small counterweight to the fiction that success is purely meritocratic.</p>
+
+<p>I am not always a perfect socialist academic. I work within systems that reward competition and accumulation, and I benefit from them. My own commitments are shaped by what I can afford to refuse. A socialist practice of science is therefore necessarily partial and contradictory. I try hard, however, to recognise and acknowledge my limitations, because it guards against moralising and against the fantasy that better behaviour by individuals can substitute for institutional change.</p>
+
+<p>If any of this resonates, I’d invite you to look closely at your own research practices and ask where small redistributions are possible. Consider who can access your data, whose labour you rely on, and who bears the risks of precarity in your projects. None of us can remake academia alone, but making these choices visible—and contestable—in our everyday work is one way of aligning how we do science with the values we often claim to hold.</p>
+
+<p>I am convinced that how we do science matters as much as what we find. Data policies, authorship norms, and pay decisions encode values whether or not we acknowledge them. Naming my socialism is a way of making those values explicit, and of holding myself accountable to them in the everyday conduct of research.</p>
+
+<p>Enjoy the long weekend, I’ll see you next month.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-6"
+    tabindex="-1"
+    aria-labelledby="post-title-6"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-6">
+                    Why I choose not to fly
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    10 Mar 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>As an academic who studies past climate change, I spend a lot of time thinking about our changing planet. Somewhere along the way, it began to shape the practical choices I make. How I live, how I move, how I travel. One of the more visible decisions I’ve made is choosing not to fly. A decision which, to my absolute amazement, I made almost 10 years ago!</p>
+
+<p>Before anything else, I want to be clear: this is <em>my</em> decision, based on <em>my</em> values, needs, and ways of understanding the world. It isn’t a judgment of colleagues, friends, or anyone else who chooses differently. Academia is international, dispersed, and demanding. People juggle care responsibilities, time pressures, early‑career expectations, and financial constraints. Flying often makes things possible that would otherwise be impossible.</p>
+
+<p>I don’t see myself as “doing it right” or anyone else as “doing it wrong.” I’m simply doing what makes sense to my tiny mind.</p>
+
+<p>I am autistic, and this really shapes the way I make sense of the world. Most obviously, I tend to understand things in quite a black‑and‑white way. While many people navigate environmental decisions through shades of grey (they know how to balance impacts, contexts, and compromises) I often find those gradations intellectually interesting but emotionally impossible. For me, once I see a line, I’ll generally want to stand on one side or the other of it.</p>
+
+<p>Choosing not to fly removes a whole area of internal negotiation. It quiets the cognitive noise. It lets me focus on what I do best: curiosity, careful thinking, and deep engagement with the past—without the persistent hum of “Should I or shouldn’t I?” in the background.</p>
+
+<p>It also, in many ways, delights my autistic self, because I absolutely adore trains and travel logistics. I should probably be paying Mark, the man who writes Seat 61 (my favourite train travel blog, over at https://www.seat61.com) some kind of subscription fee given the amount of time I spend on his website. So, for me the decision not to fly is win-win. I enjoy the logistics of train travel, and I get to ease some of the self-loathing that comes with my over-consumption under capitalism.</p>
+
+<p>Whilst it is a decision I in absolutely no way regret, it was also a brave one in lots of ways. Would opting out of large international conferences impact my CV? Would sticking to Europe limit my opportunities for fruitful collaboration? Was I making my academic world too small?</p>
+
+<p>Surprisingly, the decision not to fly hasn’t restricted my academic life as much as I once feared. In fact, slow travel has added something new and unexpectedly rich to it.</p>
+
+<p>Travelling overland, be it by train, ferry, or a sequence of local connections, turns a conference trip into a small expedition. It appeals to my sense of adventure, to see the world in all its depth and colour. The landscapes shift gradually rather than abruptly, allowing time for reflection, reading, or simply watching the world roll on by.</p>
+
+<p>It also feeds my autistic self in ways beyond those I’d anticipated. Instead of being catapulted from desk to destination, I get a more spacious sense of transition. I arrive somewhere not just physically but mentally. As someone who struggles with transitions, that matters.</p>
+
+<p>Although I naturally see things in black and white, I’ve learned that the world is full of complexity. My choice not to fly sits alongside an awareness that not everyone can do the same, that research is international, and that the academic ecosystem is built on mobility.</p>
+
+<p>I hold to my decision because it feels right for me. Yet I hold it lightly, with no expectation that others to mirror it.</p>
+
+<p>In the end, my decision not to fly is less about restriction and more about alignment. It’s about living in a way that sits comfortably with my values, my research, and my way of understanding the world. I don’t fly for the same reason I don’t eat meat, the same reason I don’t shop on Amazon, the same reason I don’t own a soda stream: because I chose to make the ethical decision over the convenient decision. It won’t be the right path for everyone. It might not even be the right path for me forever. But for now, it’s the one that feels coherent and authentic.</p>
+
+<p>For now, I’ll keep to the ground and leave the sky to the birds, the bats, and the bees.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-7"
+    tabindex="-1"
+    aria-labelledby="post-title-7"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-7">
+                    The tedious business in which I am currently consumed
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    31 Jan 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>This month I figured I’d write about something a bit different. Where the previous entry was about framing the big questions (why sea ice matters, and why we should care about its past behaviour etc etc.) this one makes space for the sheer amount of grift that allows me to contribute something meaningful in our attempt to answer those questions. It is about methods, patience, and the uncomfortable (and, in reality, quite boring) reality that much of science happens slowly, incrementally, and largely out of sight.</p>
+
+<p>One of the central challenges in reconstructing past Arctic sea ice conditions is not a lack of data, but a lack of chronological (age) control. Marine sediments from the Arctic Ocean and Nordic Seas contain extraordinarily rich information about past environments: microfossils, biomarkers, sedimentological changes that tell us about ice cover, productivity, and circulation. What they often lack is a robust and precise chronology. Without that, even the most detailed reconstruction struggles to answer the questions we care about most: when did change occur, how fast did it happen, and how did it relate to events elsewhere in the climate system?</p>
+
+<p>This is not a new problem. Arctic marine records are notoriously difficult to date because many of the tools commonly used elsewhere perform poorly there. Radiocarbon dating is complicated by reservoir age corrections that are large and variable. Palaeomagnetic dating is complicated by postdepositional processes. Sedimentation rates can be low, and bioturbation can blur the signal. None of this is particularly glamorous, but all of it matters.</p>
+
+<p>My fellowship sits squarely in this methodological space. The core idea is simple enough to explain: volcanic ash layers-tephra-can act as time-synchronous markers across vast regions. A single volcanic eruption can disperse ash over thousands of kilometres, depositing the same material in ice cores, marine sediments, and terrestrial archives. If that ash can be identified and geochemically fingerprinted, it provides a powerful means of linking records and anchoring them in time.</p>
+
+<p>In practice, of course, “simple” does not mean “easy”.</p>
+
+<p>Much of my time at the moment is spent in the lab, the tedious business of extracting microscopic glass shards from mud. On exciting days, I get to sit at a microscope for hours searching the metaphorical haystack for my own precious needle: a microscopic shard of glass. On my less exciting days, I get to stand for 7 hours coaxing water through a nylon sieve mesh to remove the clays from my samples. For those who want to know more about the day-to-day of cryptotephra, the brilliant Danielle McLean has made <a href="https://www.youtube.com/watch?v=_uCai8iAGp8">this video</a> which lays out the process in detail.</p>
+
+<p>What keeps me grounded is the knowledge that this effort is cumulative. Every securely identified tephra layer adds a fixed point to an otherwise floating chronology. Every correlation strengthens our ability to compare Arctic marine records with Greenland ice cores, North Atlantic sediments, and terrestrial archives further south. Over time, those points begin to outline a much clearer picture of how Arctic sea ice behaved during past warm periods.</p>
+
+<p>There is also something oddly comforting about doing work that is, by necessity, slow. After years of moving between projects, writing applications, and feeling the constant pressure to demonstrate productivity, there is a relief in focusing on careful, foundational research. This is not work that lends itself to rapid outputs, but it is work that makes other research possible. I am learning-sometimes reluctantly-to be comfortable with that.</p>
+
+<p>That is not to say that this month has been devoid of excitement. There are moments, usually unexpected, when a peak in tephra concentration is identified, or a colleague sends me some ash from another core they have been studying, and the broader implications become briefly visible. A single ash layer can suddenly connect an Arctic sediment core to a well-dated ice-core event, collapsing geographical distance and reminding you just how interconnected the climate system is. Those moments are rare, but they are deeply motivating.</p>
+
+<p>They also reinforce something I am increasingly aware of: that our understanding of future climate change is inseparable from our ability to resolve past change accurately. We often talk about uncertainty as though it were a failure of knowledge, rather than an invitation to improve the tools we use. For sea ice in particular-so dynamic, so sensitive, and so influential-getting the timing right is not a technical detail. It is central to understanding cause and effect.</p>
+
+<p>As this fellowship progresses, I expect there will be months where the science feels abstract, months where it feels frustratingly slow, and months where it briefly comes into sharp focus. This has been one of the quieter ones. But quiet does not mean unimportant. It is in this phase-sorting, checking, recalibrating-that the foundations are laid.</p>
+
+<p>Next time, I hope to write more concretely about results. For now, I am content to be in the middle of the process: learning the archives, doing the work, and gradually building a foundation, a chronology, on which larger stories can be told.</p>
+
+<p>I’ll see you next month.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-8"
+    tabindex="-1"
+    aria-labelledby="post-title-8"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-8">
+                    Sea ice in the global climate system
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    07 Jan 2026 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>Finally, a blog post about science! It is rather late, so apologies for that, but it <em>was</em> Christmas and I had parties to attend, cricket to be disappointed by, cheese to eat, and darts to watch. I’m here now-let’s see if it was worth the wait.</p>
+
+<p>When I wrote the proposal for my current fellowship, my central argument was that sea ice is a fundamental component of the global climate system-one whose behaviour we can best understand by examining past periods of global climate change. My own expertise lies in the dating of sedimentary archives, which also represent some of our most valuable records of past sea ice variability. I proposed that by improving constraints on when sea ice advanced and retreated in the past, we might better understand how contemporary sea ice loss both responds to, and actively drives, changes in the cryosphere, oceans, and atmosphere.</p>
+
+<p>Sea ice retreat is among the most visible consequences of anthropogenic climate change. This visibility does not imply simplicity-global sea ice is challenging to quantify-but the scale of change is undeniable. In their 2024 update, <a href="https://www.nature.com/articles/s43017-025-00662-1">Roach and Meier report</a> that global annual mean sea ice reached its second-lowest extent on record. My own focus is on the Arctic, which in 2024 experienced the sixth-lowest September sea ice extent, the lowest December extent, and record regional minima in the Canadian Archipelago and Hudson Bay.</p>
+
+<p>So, why does sea ice matter? It has frequently been framed as a potential “tipping point” within the climate system. I will not dwell on that concept here-partly because it has been comprehensively reviewed elsewhere, notably in <a href="https://esd.copernicus.org/articles/15/41/2024/esd-15-41-2024.html">this excellent review by Wunderling and colleagues</a>, and partly because I am not convinced that the tipping-point framework is always the most productive lens through which to view ongoing global change.</p>
+
+<p>What is beyond doubt is that sea ice has played a central role in Earth’s climate system over at least the past million years. My own introduction to sea ice as a key climate component came during my PhD, when I was studying ecosystem change in Greece during the last glacial cycle, from about 50 to 35 thousand years ago. At first glance, the connection between Arctic sea ice and forest composition in the eastern Mediterranean may not be obvious. In practice, it is profound.</p>
+
+<p>The last glacial cycle-sometimes called Marine Isotope Stage 4 to 2, and often simply “the ice age”-was a long-lived cold period spanning <a href="https://lorraine-lisiecki.com/stack.html">71 to 14 thousand years ago</a>, when the planet was considerably colder. The most obvious evidence of this icy past can be found in places like the British Isles and North America, where the present-day landscape still bears countless clues that these regions were <a href="https://shefuni.maps.arcgis.com/apps/webappviewer/index.html?id=fd78b03a74bb477c906c5d4e0ba9abaf">once buried beneath vast ice sheets</a>. Further south, in the Mediterranean, the climate was also markedly cooler and drier. In Greece, for example, extensive glaciers <a href="https://www.sciencedirect.com/science/article/pii/S027737912030490X#fig10">covered the Pindus Mountains</a>, and ecosystems responded accordingly.</p>
+
+<p>Pollen records from the foothills of the Pindus provide a detailed picture of these changes. During the last glacial cycle, species characteristic of the modern Mediterranean, such as olive and evergreen oak, were largely absent. Instead, vegetation was dominated by cold-tolerant taxa, including pine, spruce, and steppe grasses. Crucially, these ecosystems were not static. Pollen records show repeated alternations between grass-dominated landscapes and intervals during which deciduous trees expanded.</p>
+
+<p>The leading explanation for these shifts is that they reflect <a href="https://www.sciencedirect.com/science/article/pii/S0277379124002154">global-scale climate oscillations occurring on millennial timescales</a>, known as Dansgaard–Oeschger cycles. The idea that the last glacial climate was punctuated by abrupt changes predates modern ice-core science: early <a href="https://ajsonline.org/article/58814.pdf">temperature records from the North Atlantic</a> and <a href="https://www.nature.com/articles/279759b0">vegetation change from northwest Europe</a> had already hinted that glacial climates were unstable. Greenland ice cores, however, revealed the full magnitude and frequency of these abrupt warmings and coolings with in full colour HD.</p>
+
+<p>The <a href="https://theconversation.com/the-us-army-tried-portable-nuclear-power-at-remote-bases-60-years-ago-it-didnt-go-well-164138">stories behind these earliest Greenland ice cores</a> are fascinating and honestly deserve their own blog post-but Cold War history is outside my expertise, so that will have to wait.</p>
+
+<p>The crux of the issue is this: our climate system naturally experienced repeated abrupt warmings and coolings throughout the last glacial cycle. Understanding the drivers and impacts of these natural climate changes provides a laboratory for testing climate models and identifying which components of the climate system respond most rapidly and which have the largest impacts.</p>
+
+<p>For the abrupt Dansgaard–Oeschger warmings, it is becoming increasingly clear that the key to understanding their drivers lies in the Arctic Ocean and nearby seas. While records of past climate change show that sea ice, sea surface temperature, and ocean circulation all varied on thousand-year timescales during the last glacial cycle, the exact processes governing the onset of these warmings and coolings have long remained elusive.</p>
+
+<p>Two major advances have helped to resolve this. The first is methodological: new geochemical tools now allow more robust reconstructions of past sea ice concentration. These records demonstrate that sea ice variability was a defining feature of millennial-scale climate change in the Nordic Seas, amplifying temperature swings across the North Atlantic region.</p>
+
+<p>The second advance is in climate modelling. Earlier modelling efforts required strong external perturbations-such as large freshwater inputs-to reproduce glacial abrupt climate events. More recent Earth system models, however, are capable of generating <a href="https://www.nature.com/articles/s41561-022-00920-7">self-sustained millennial-scale oscillations</a> under glacial CO₂ concentrations alone. In these simulations, the timing of abrupt transitions is closely linked to internal variability in the coupled ocean–atmosphere–sea ice system.</p>
+
+<p>Together, observational data and modelling studies increasingly point to Arctic and North Atlantic sea ice as a key regulator of the duration and <a href="https://www.tandfonline.com/doi/full/10.1080/29931495.2025.2557072">pacing</a> of Dansgaard–Oeschger cycles, largely through its influence on ocean circulation. The same high-latitude changes are closely connected to the ecosystem shifts I observed during my doctoral research in Greece, underscoring the global reach of Arctic climate processes.</p>
+
+<p>That said, the last glacial cycle is not an ideal analogue for future climate change. Ice sheets were larger, atmospheric CO₂ concentrations were lower, and <a href="https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/">Earth’s orbit was different</a>. To better understand how continued sea ice loss may shape future climate variability, we must look to past intervals characterised by warmer polar conditions.</p>
+
+<p>The most recent of these is the Last Interglacial (approximately 129 to 116 thousand years ago, <a href="https://lorraine-lisiecki.com/stack.html">Marine Isotope Stage 5e</a>), a period marked by a <a href="https://doi.org/10.1016/j.quascirev.2006.01.033">warm Arctic</a> and global mean sea levels at <a href="https://doi.org/10.1126/science.aaa4019">least five metres higher</a> than today. Despite its relevance, there are remarkably few reconstructions of sea ice and ocean change from this interval in the Arctic Ocean and Nordic Seas. The primary reason is technical: marine sediments in these regions are notoriously difficult to date with sufficient precision.</p>
+
+<p>We have, however, very few reconstructions of Last Interglacial sea ice and ocean change in the Arctic Ocean and Nordic Seas, largely because of the huge challenges associated with dating marine sediments in the region. Which is where I come in! Where this blog post ends, my project begins. I’ll be focusing on determining when sea ice retreated in the Arctic Ocean by identifying volcanic ash layers within the sediments used to reconstruct past sea ice change.</p>
+
+<p>Where this post ends, the research begins. More on that soon-but for now, I will leave it there.</p>
+
+<p>I’ll see you next month.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-9"
+    tabindex="-1"
+    aria-labelledby="post-title-9"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-9">
+                    Life and other obstacles
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    19 Nov 2025 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>I wish this second update was a more cheerful one, filled with exciting adventures and collaborations. That update, however much I long to write it, would not be the truth of this month. The truth of this month, and last month actually (although I wasn’t ready to write about it yet), is far more painful.</p>
+
+<p>In the second week of my fellowship, I received a phone call to tell me that my mother had been diagnosed with cancer. My parents had attended an appointment at the hospital that afternoon, but waited until I had finished work before sharing the news. My sister relayed it: my mother did not want to speak about it, and my father could not.</p>
+
+<p>My parents live in Southampton, some distance from me in Leeds and so, initially, I worried from afar. I called every day, but we all colluded-consciously or not-in maintaining a sense of normality. Our conversations revolved around Strictly Come Dancing and Albie, the family dog. At that stage, I assumed that little was known and that there was nothing practical I could do. Small fragments of information filtered through: my parents cancelled a long-planned trip to Australia to watch the Ashes; my mother, who works as a taxi driver, began quietly telling her regular passengers that she would soon be reducing her hours. None of this suggested that I needed to stop everything and go home.</p>
+
+<p>That changed a few weeks later. A few days before my mother’s biopsy, my father called me in tears and told me I had to come back. I explained that I had just started a new job, that I had teaching responsibilities, and that, given the uncertainty, I would likely only be in the way. At that point, the silence broke. My mother did not simply “have cancer”; she had stage IV ovarian cancer.</p>
+
+<p>It was a Wednesday afternoon, and I was working remotely in central Leeds. Panic set in. I left the café where I had planned to work and spent the train journey compulsively reading ovarian cancer statistics. If you have a loved one with a cancer diagnosis, I strongly advise against doing this. It was a bleak day, and the realities of my nomadic academic life-so often framed as freedom and adventure-felt starkly and unbearably lonely.</p>
+
+<p>I returned to Southampton in early November, drafting manuscripts at my parents’ kitchen table and, more importantly, spending time with the people I needed most. Unsurprisingly, this month my research progress has been slower than I had hoped. I am trying, with some effort, to accept that this is not only inevitable but also acceptable.</p>
+
+<p>My mother is fortunate to be under the care of the NHS and to live close to the wonderful Princess Anne Hospital, where she is receiving excellent treatment. The tumour is large, and the cancer has spread to her windpipe, but there are reasons to be optimistic. She began chemotherapy this week, with surgery planned for the new year. Late-stage cancer is no longer the death sentence it once was, and I hold genuine hope that my mother will live for many years to come.</p>
+
+<p>All of this is to say that my research has not advanced as much as I had hoped. Work has continued, and I have still found moments of joy in the doing of science, but my priority at present is being present for my family. I am also trying to extend that same compassion to myself, acknowledging that this is a difficult period and resisting the urge to measure my worth solely in productivity.</p>
+
+<p>I could attempt to turn this post into a broader lesson about compassion or resilience, but my primary motivation in writing it is simpler. To share only successes would feel disingenuous. The past two months have not been defined by research outputs or professional milestones; they have been defined by cancer. More importantly, they have been defined by my mother-by how fortunate we are to have her, and by how deeply I want to watch her grow old.</p>
+
+<p>Maybe someday soon I’ll have something interesting or important to say about science, or past climate change, or the state of the world. This month, I’d just ask you to hold your loved ones a little tighter and, if you’ve money to spare, throw some of it in the direction of the wonderful folks at <a href="https://www.macmillan.org.uk">Macmillan</a>.</p>
+
+<p>I’ll see you next month.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="modal fade"
+    id="post-10"
+    tabindex="-1"
+    aria-labelledby="post-title-10"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content blog-modal">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4" id="post-title-10">
+                    On precarity and perspective
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p class="blog-modal-date">
+                    23 Oct 2025 · Amy
+                </p>
+
+                <div class="blog-modal-content">
+                    <p>I have now been a research fellow at the University of Manchester for twenty-three days. They have been full days: a great deal has happened, and yet they have passed remarkably quickly. Earlier this week, I attended the induction for my fellowship cohort, where it was made clear—gently but unmistakably—that this pace is unlikely to slow. As in most areas of academic life, momentum tends to be self-perpetuating.</p>
+
+<p>Because time moves quickly, and because I am no longer employed on an ERC-funded project that requires the monthly completion of formal timesheets detailing my outputs, I have decided to document this period in a less official way. My intention is to write one blog post each month for the duration of the fellowship. It may be an optimistic commitment, but optimism is not something I have ever found to be in short supply.</p>
+
+<p>These posts are intended to be reflective rather than prescriptive, and so I am not going to attempt to outline a set of goals for the next three years. Much of this first month has been absorbed by the practicalities of starting a new position: online training modules, administrative tasks, and the formatting of laboratory procedures. It has been a month of slow progress that leaves relatively little to reflect on in a substantive way. Instead, I want to focus briefly on what came immediately before: a summer spent away from academia.</p>
+
+<p>The job market is tough at the moment, not just in academia, and as I neared the end of my last position in January I was at the sharp end of it. I came close on multiple occasions without quite crossing the line: I was a reserve candidate for several roles; a grant application narrowly missed the funding threshold; and attempts to look beyond the university sector were repeatedly met with hiring freezes. I find winter difficult at the best of times (I am not well suited to a life lived mostly indoors) but that particular winter marked a low point. So, I hatched a plan to take a summer off, and reflect on whether or not all this rejection was worth it.</p>
+
+<p>Long story short: I did what any sane person would do, and I ran away to the Lake District.</p>
+
+<p>The Lake District has always been a happy place for me - a place of beauty and tranquility and glimmers of sunshine even on the wettest, most miserable day. It is also a place I associate with a life on pause, and I think a pause was just what I needed. It also just happened to be somewhere a job was being advertised that I knew I could do: working as a receptionist in a youth hostel. I knew I could do it as I’d done it countless times before - it was the job that kept food on my table when I was doing my MSc, it was the job that filled my summers long before that, and it was a job that got me out of the city.</p>
+
+<p>In many respects, my story has a positive ending. My summer, which I have already taken to fondly calling ‘my summer off’ was restorative. It gave me the time and space to reflect on what I value, both personally and professionally. That said, it was not an easy period. Over those months, some people I had expected to hear from did not reach out. Relationships that I believed were reciprocal fell away once I was no longer professionally useful. I have come to accept that experience, and I am clearer now about the people on whom I can rely.</p>
+
+<p>I am acutely aware that the ability to step away and to make something meaningful out of that time was a privilege. Had I remained at home, facing continued rejection without change of environment or purpose, my summer off could have looked very different. That is the reality for many early-career researchers, and I do not want a personal narrative of recovery to obscure the very real emotional and structural toll of precarity. I found something truly beautiful to sustain me as I kept applying to, and being rejected by, academic roles; not everyone else is as lucky.</p>
+
+<p>I write this, then, partly as a reminder. Please look after your research communities, particularly those who find themselves without employment. Reach out. Acknowledge their value. These conversations may feel uncomfortable, but they matter. It is striking to me that those who did reach out most consistently were late-career academics. To those in mid-career positions: this is a gentle prompt not to let fear of awkwardness prevent you from checking in. It will more than likely mean the world.</p>
+
+<p>None of this is written to assign blame. As my father often says, people who disappoint us are often more to be pitied than blamed, and I assume that those who fell silent had their own reasons. There was, however, an unexpected benefit to that silence. For six months, I existed almost entirely outside academia. In that space, I was reminded of a number of things: that genuine work–life balance means finishing a shift and not carrying work home with you; that spending every day indoors is rarely healthy; that efficiency—such as eating lunch at one’s desk—is not always synonymous with a life well lived. I was also reminded that science pursued for curiosity, rather than urgency or strategic self-advancement, is one of the most satisfying ways to spend time.</p>
+
+<p>I do not expect to become someone who never thinks about work in the evenings. That is not my nature. I do hope, however, to make some changes. Einstein played the violin to create the time and space (an excellent pun) needed for his thinking. I do not plan to learn the violin, and playing my old flute leaves me light-headed these days, but over the next three years I want to hold on to that principle: good research requires time, space, and room to think. I don’t think I’m going to learn the violin, but I am going to do what I’ve now remembered matters to me: I’m going to get outside, and feel the sun on my face. Well, if it’s there, although it being Manchester that seems unlikely.</p>
+
+<p>These posts are not intended to be especially useful or instructive. They are closer to a diary than anything else, and it is entirely possible that no one but me will read them. That is fine. This project is primarily a record—to mark progress, to acknowledge difficulties, and, I hope, to celebrate small successes along the way. In a best-case scenario, someone might recognise their own situation here and feel encouraged to take a similar pause. Alternatively, someone might find themselves on the outside, as I once did, and simply need to talk. If that is you, my contact details are on my homepage.</p>
+
+<p>I’ll see you next month.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
 
 <div class = "footer"></div>

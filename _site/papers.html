@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Publications, datasets, and theses by physical geographer Amy McGuire." />
-  <title>Publications | Amy McGuire</title>
+  <meta name="description" content="Research interests including publications, datasets, and theses by physical geographer Amy McGuire." />
+  <title>Research | Amy McGuire</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css?family=Trirong" rel="stylesheet" />
   <style>
@@ -60,6 +60,24 @@
       overscroll-behavior: none;
     }
 
+    #hero_fun {
+    background: linear-gradient(
+        to bottom,
+        #654ea3 0px,
+        #eaafc8 1000px
+    );
+    background-color: #eaafc8;
+    background-repeat: no-repeat;
+    background-size: 100% 1000px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+    text-align: left;
+      }
+
    #hero1 { background: linear-gradient(to bottom, #654ea3, #eaafc8); }
 
     .btn-light {
@@ -81,7 +99,318 @@
       background: linear-gradient(to bottom, #eaafc8, #654ea3);
       height: 50px;
     }
-    
+
+      /* Research themes grid */
+
+            .themes-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+                margin-top: 30px;
+                margin-bottom: 30px;
+            }
+
+           .theme-box {
+                  border: 1px solid rgba(255, 255, 255, 0.4);
+                  border-radius: 8px;
+                  padding: 20px;
+                  background-color: rgba(101, 78, 163, 0.65);
+                  color: #FFFFFF;
+                  transition: background-color 0.2s ease;
+              }
+
+              .theme-box:hover {
+                  background-color: rgba(118, 95, 178, 0.8);
+              }
+
+              .theme-box[open] {
+                  background-color: rgba(118, 95, 178, 0.8);
+              }
+
+            /* Clickable theme headings */
+
+            .theme-box summary {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 24px;
+            align-items: center;
+            gap: 15px;
+            min-height: 70px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            color: #FFFFFF;
+            }
+
+            .theme-box summary::after {
+            content: "+";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1;
+            color: #FFFFFF;
+        }
+
+        .theme-box[open] summary::after {
+            content: "−";
+        }
+            /* Expanded content */
+
+            .theme-content {
+                margin-top: 15px;
+                line-height: 1.6;
+                color: #FFFFFF;
+            }
+
+            .theme-content p {
+                margin-bottom: 0;
+            }
+
+            /* Keyboard accessibility */
+
+            .theme-box summary:focus-visible {
+                outline: 2px solid #FFFFFF;
+                outline-offset: 5px;
+            }
+
+            /* Mobile layout */
+
+            @media (max-width: 768px) {
+                .themes-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+
+             /* Simple publication list */
+
+                .publication-list {
+                    margin-top: 20px;
+                    margin-bottom: 50px;
+                }
+
+                .publication-list p {
+                    padding: 14px 0;
+                    margin: 0;
+                    line-height: 1.7;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                    font-size: 0.95rem;
+                }
+
+                .publication-list p:last-child {
+                    border-bottom: none;
+                }
+
+                .publication-list a {
+                    color: #FFFFFF;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
+                .publication-list a:hover {
+                    color: #654EA3;
+                }
+
+                /* Collapsible publication sections */
+
+                .publication-dropdown {
+                    margin-bottom: 15px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+                }
+
+                /* Clickable headings */
+
+                .publication-dropdown summary {*    display: flex;
+                    align-items* center;
+                    justify-content: spac*-between;
+                    gap: 20px;
+                    paddi*g: 15px 0;
+                    font-size: 1.4rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    cursor: pointer;
+                    list-style: none;
+                }
+
+                /* Hide default marker */
+
+                .publication-dropdown summary::-webkit-details-marker {
+                    display: none;
+                }
+
+                /* Plus symbol */
+
+                .publication-dropdown summary::*fter {
+                    content: "+";
+                    flex:*0 0 24px;
+                    width: 24px;
+                    tex*-align: center;
+                    font-size: 24p*;
+                    font-weight: 400;
+                    line-h*ight: 1;
+                }
+
+                /* Minus when expanded */
+
+                .publication-dropdown[open] summary::after {
+                    content: "−";
+                }
+
+                /* Keyboard accessibility */
+
+                .publication-dropdown summary:f*cus-visible {
+                    outline: 2px sol*d #FFFFFF;
+                    outline-offset: 4*x;
+                }
+
+                /* Reduce spacing within expanded sections */
+
+                .publication-dropdown .publicat*on-list {
+                    margin-top: 0;
+                    m*rgin-bottom: 20px;
+                }
+
+                /* BLOG LIST */
+
+                .blog-list {
+                    margin-top: 30px;
+                    margin-bottom: 60px;
+                }
+
+                .blog-entry {
+                    padding: 22px 0;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                }
+
+                .blog-entry:last-child {
+                    border-bottom: none;
+                }
+
+                /* CLICKABLE POST TITLES */
+
+                .blog-post-trigger {
+                    display: block;
+                    width: 100%;
+                    padding: 0;
+                    border: none;
+                    background: transparent;
+                    color: #FFFFFF;
+                    text-align: left;
+                    cursor: pointer;
+                    font-family: inherit;
+                }
+
+                .blog-post-trigger:hover .blog-title {
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                }
+
+                .blog-post-trigger:focus-visible {
+                    outline: 2px solid #FFFFFF;
+                    outline-offset: 5px;
+                }
+
+                /* DATE */
+
+                .blog-date {
+                    display: block;
+                    font-size: 0.9rem;
+                    opacity: 0.8;
+                    margin-bottom: 6px;
+                }
+
+                /* TITLE */
+
+                .blog-title {
+                    display: block;
+                    font-size: 1.3rem;
+                    font-weight: 600;
+                    line-height: 1.4;
+                }
+
+                /* EXCERPT */
+
+                .blog-excerpt {
+                    margin-top: 10px;
+                    font-size: 0.95rem;
+                    line-height: 1.7;
+                }
+
+                .blog-excerpt p {
+                    margin-bottom: 0;
+                }
+
+                /* MODAL */
+
+                .blog-modal {
+                    background-color: #654EA3;
+                    color: #FFFFFF;
+                    border: 1px solid rgba(255, 255, 255, 0.4);
+                    border-radius: 10px;
+                    font-family: "Trirong", serif;
+                }
+
+                .blog-modal .modal-header {
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                    padding: 24px;
+                }
+
+                .blog-modal .modal-body {
+                    padding: 25px;
+                }
+
+                .blog-modal-date {
+                    font-size: 0.9rem;
+                    opacity: 0.8;
+                    margin-bottom: 25px;
+                }
+
+                .blog-modal-content {
+                    font-size: 1rem;
+                    line-height: 1.8;
+                }
+
+                .blog-modal-content p {
+                    margin-bottom: 1.5rem;
+                }
+
+                .blog-modal-content img {
+                    max-width: 100%;
+                    height: auto;
+                }
+
+                .blog-modal-content h2,
+                .blog-modal-content h3 {
+                    margin-top: 2rem;
+                    margin-bottom: 1rem;
+                }
+
+                .blog-permalink {
+                    margin-top: 35px;
+                    font-size: 0.9rem;
+                }
+
+                .blog-permalink a {
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
+                /* MOBILE */
+
+                @media (max-width: 768px) {
+                    .blog-modal .modal-body {
+                        padding: 20px;
+                    }
+
+                    .blog-title {
+                        font-size: 1.15rem;
+                    }
+                }
+                
   </style>
   <script type="application/ld+json">
   {
@@ -114,7 +443,7 @@
       <div class="collapse navbar-collapse" id="navbarNav">
        <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="/cv.html">CV</a></li>
-          <li class="nav-item"><a class="nav-link" href="/papers.html">Papers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/papers.html">Research</a></li>
           <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
         </ul>
@@ -122,35 +451,218 @@
     </div>
   </nav>
 
-  <div class="spacer"></div>
+<div class="spacer"></div>
 
-  <section id="hero1" class="hero">
+<section id="hero_fun" class="hero">
     <div class="container col-xxl-8 px-4 py-5">
         <div class="col-lg-12">
-          <div class="lead">
-            <h1>Publications</h1>
-            <h3 class="mb-0">Journal articles</h3>
-            <p><b>McGuire, A.M.</b>, Cartelle, V., Rush, G., Busschers, F.S., Cohen, K.M., Hodgson, D.M., Barlow, N.L.M. (2025) The RISeR cores: unexpected and extensive Middle Pleistocene terrestrial stratigraphy in the southern North Sea. <i>Scientific Drilling</i> | <a href="https://doi.org/10.5194/sd-34-29-2025">doi: 10.5194/sd-34-29-2025</a> | <a href = "https://amy-mcg.github.io/Papers/McGuire_SD.pdf">pdf</a></p>
-            <p>Tetzner, D. R., Thomas, E. R., Allen, C. S., McCulloch, R. D., Perren, B. B., <b>McGuire, A.M.</b>, et al. (2025). The first firn core from the Cordillera Darwin Icefield: Implications for future ice core research. <i> Journal of Geophysical Research: Atmospheres </i> | <a href="https://doi.org/10.1029/2024JD043124">doi: 10.1029/2024JD043124</a> | <a href="https://agupubs.onlinelibrary.wiley.com/doi/epdf/10.1029/2024JD043124">pdf</a></p>
-            <p><b>McGuire, A.M.</b>, Waajen, I., and Barlow, N.L.M. (2024) Advancing chronologies for Last Interglacial sequences (invited review). <i>Journal of Quaternary Science</i> | <a href="https://doi.org/10.1002/jqs.3641">doi: 10.1002/jqs.3641</a> | <a href = "https://amy-mcg.github.io/Papers/J Quaternary Science - 2024 - MCGUIRE - Advancing chronologies for Last Interglacial sequences.pdf">pdf</a></p>
-            <p><b>McGuire, A.M.</b>, Lane, C.S., Roucoux, K.H., Lawson, I.T., Koutsodendris, A., Pross, J., Margari, V., Tzedakis, P.C. (2024) Campanian Ignimbrite tephra reveals asynchronous vegetation responses to abrupt climate change in the eastern Mediterranean region. <i>Quaternary Science Reviews</i> | <a href="https://doi.org/10.1016/j.quascirev.2024.108714">doi: 10.1016/j.quascirev.2024.108714</a> | <a href = "https://amy-mcg.github.io/Papers/1-s2.0-S0277379124002154-main.pdf">pdf</a></p>
-            <p>Kearney, R.J., Albert, P.G., Staff, R.A., Magyari, E., Pal, I., Veres, D., Lane, C.S., <b>McGuire, A.M.</b>, Bronk Ramsey, C. (2024) At an important tephrostratigraphic crossroads: a detailed Late Glacial to Early Holocene cryptotephra stratigraphy from two lake records in the Carpathian Mountains, Romania. <i>Quaternary Science Reviews</i> | <a href="https://doi.org/10.1016/j.quascirev.2024.108558">doi: 10.1016/j.quascirev.2024.108558</a> | <a href = "https://amy-mcg.github.io/Papers/Kearney_2024.pdf">pdf</a></p>
-            <p><b>McGuire, A.M.</b>, Lane, C.S., Roucoux, K.H., Albert, P.G., Kearney, R. (2022) The dating and correlation of an eastern Mediterranean lake sediment sequence: a 46 – 4 ka tephrostratigraphy for Ioannina (NW Greece). <i>Journal of Quaternary Science</i> | <a href="https://doi.org/10.1002/jqs.3452">doi: 10.1002/jqs.3452</a> | <a href = "https://amy-mcg.github.io/Papers/McGuire_2022.pdf">pdf</a></p>
-            <h3 class="mb-0">Preprints</h3>
-            <p>Heaton, T., Wilkinson-Rowe, E., Krüger, L., Bard, E., Lane, C., <b>McGuire, A.</b>, Robson, T., Nakagawa, T., Seddon, A. (2026) Reduced geomagnetic shielding increased UV-B radiation at Earth’s surface during the Laschamps Event. <i>EarthArXiv</i> | <a href="https://doi.org/10.31223/X53N31" target="_blank" rel="noopener noreferrer">doi: 10.31223/X53N31</a></p>
-            <p>Pollard, O., Barlow, N., Gregoire, L.J., Gomez, N., Astfalck, L.C., <b>McGuire, A.</b> (2026) Identifying the Antarctic melt contribution to Last Interglacial sea level from Eurasian relative sea-level records. <i>EarthArXiv</i> | <a href="https://doi.org/10.31223/X5VF6X" target="_blank" rel="noopener noreferrer">doi: 10.31223/X5VF6X</a></p>
-            <h3 class="mb-0">Datasets</h3>
-            <p><b>McGuire, A.M.</b>, Cartelle, V., Rush, G., Busschers, F.S., Cohen, K.M., Hodgson, D.M., Barlow, N.L.M. () The RISeR cores: core imaging and laminography. <i>Zenodo</i> | <a href="https://doi.org/10.5281/zenodo.15584040">doi: 10.5281/zenodo.15584040</a></p>
-            <h3 class="mb-0">Theses</h3>
-            <p><b>McGuire, A.M.</b> (2021) Resolving abrupt palaeoenvironmental changes in a lake sediment sequence from Ioannina, northwest Greece. PhD Thesis: University of Cambridge | <a href="https://doi.org/10.17863/CAM.66044" target="_blank">View on Apollo (University of Cambridge Repository)</a></p>
-            <p><b>McGuire, A.M.</b> (2015) The potential of cryptotephra as a geochronological tool in Lukenya Hill cave and Panga ya Saidi rockshelter, east Africa | MSc Dissertation: University of Manchester | <a href="https://www.dropbox.com/s/xtk2na2sozxpejd/McGuire_MSc.pdf" target="_blank">View on Dropbox</a></p>
-            <p><b>McGuire, A.M.</b> (2014) Reconstructing Environmental Change in Salt Marshes at Kouchibouguac, NB, and Covehead Bay, PEI. | BSc Dissertation: University of Manchester | <a href="https://www.dropbox.com/s/025juxeo2fypvqd/McGuire_BSc.pdf" target="_blank">View on Dropbox</a></p>
-          </div>
-          </div>
-        </div>
-      </div>
-  </section>
 
+            <h1>Research</h1>
+
+            <div>
+              <h4>Overview</h4>
+                <p>I am a Physical Geographer, and my research interests sit mainly in past environmental change, although I'm very interested in present and future environmental change, too. Broadly, my current research sits across four main themes.</p>
+            </div>
+
+            <!-- RESEARCH THEMES -->
+
+            <div class="themes-grid">
+
+                <details class="theme-box">
+                    <summary>Arctic Ocean Sediment Chronologies</summary>
+                    <div class="theme-content">
+                        <p>The Arctic is one of the most climatically sensitive regions on Earth and plays a key role in the global climate system. My current Bicentenary Research Fellowship focuses on improving chronologies from Arctic Ocean sediment records to better understand how rapidly Arctic environments responded to warming during the Last Interglacial, approximately 120,000 years ago. By applying tephrochronology to marine sediments, I aim to develop new insights into the pace and nature of Arctic change during past warm periods.</p>
+                    </div>
+                </details>
+
+                <details class="theme-box">
+                    <summary>North Sea Palaeolandscapes and Environmental Change</summary>
+                    <div class="theme-content">
+                        <p>The North Sea basin preserves an exceptional archive of landscape, climate, and ecosystem change through the Quaternary. I am particularly interested in periods when low sea levels exposed large areas of the North Sea floor, creating land connections between Britain and continental Europe. My work investigates the environmental history of these changing landscapes and contributes to wider efforts to reconstruct long-term environmental change within the basin. I am also involved in the forthcoming IODP3 Glace-NS Expedition, which seeks to establish new records of glacial, landscape, climate, and ecosystem change across the last three million years.</p>
+                    </div>
+                </details>
+
+                <details class="theme-box">
+                    <summary>Abrupt Climate Change and Earth System Responses</summary>
+                    <div class="theme-content">
+                        <p>A central focus of my research is understanding how abrupt climate changes propagate through the Earth system. I am particularly interested in Dansgaard-Oeschger events, a series of rapid climate oscillations that occurred throughout the last glacial period. These events provide an opportunity to investigate the timing of environmental responses and to test whether climate models can accurately reproduce both the spatial patterns and sequencing of rapid climate change.</p>
+                    </div>
+                </details>
+
+                <details class="theme-box">
+                    <summary>Long-Term UV-B Variability</summary>
+                    <div class="theme-content">
+                        <p>I am also interested in long-term changes in terrestrial UV-B radiation. Currently, I am working with colleagues to reconstruct past UV-B variability using the annually laminated sediments of Lake Suigetsu, Japan. This work explores the influence of volcanic activity, solar variability, and changes in the geomagnetic field on UV-B reaching the Earth's surface, providing new perspectives on interactions between Earth's atmosphere, climate system, and environmental change.</p>
+                    </div>
+                </details>
+
+            </div>
+
+
+            <!-- PUBLICATIONS -->
+
+            <h4 class="mb-4">Publications</h4>
+
+
+            <!-- JOURNAL ARTICLES -->
+
+            <details class="publication-dropdown">
+                <summary>Journal articles</summary>
+
+                <div class="publication-list">
+
+                    <p>
+                        <b>McGuire, A.M.</b>, Cartelle, V., Rush, G., Busschers, F.S.,
+                        Cohen, K.M., Hodgson, D.M., Barlow, N.L.M. (2025).
+                        The RISeR cores: unexpected and extensive Middle Pleistocene
+                        terrestrial stratigraphy in the southern North Sea.
+                        <i>Scientific Drilling</i> |
+                        <a href="https://doi.org/10.5194/sd-34-29-2025">DOI</a> |
+                        <a href="https://amy-mcg.github.io/Papers/McGuire_SD.pdf">PDF</a>
+                    </p>
+
+                    <p>
+                        Tetzner, D.R., Thomas, E.R., Allen, C.S., McCulloch, R.D.,
+                        Perren, B.B., <b>McGuire, A.M.</b>, et al. (2025).
+                        The first firn core from the Cordillera Darwin Icefield:
+                        Implications for future ice core research.
+                        <i>Journal of Geophysical Research: Atmospheres</i> |
+                        <a href="https://doi.org/10.1029/2024JD043124">DOI</a> |
+                        <a href="https://agupubs.onlinelibrary.wiley.com/doi/epdf/10.1029/2024JD043124">PDF</a>
+                    </p>
+
+                    <p>
+                        <b>McGuire, A.M.</b>, Waajen, I., and Barlow, N.L.M. (2024).
+                        Advancing chronologies for Last Interglacial sequences
+                        (invited review).
+                        <i>Journal of Quaternary Science</i> |
+                        <a href="https://doi.org/10.1002/jqs.3641">DOI</a> |
+                        <a href="https://amy-mcg.github.io/Papers/J Quaternary Science - 2024 - MCGUIRE - Advancing chronologies for Last Interglacial sequences.pdf">PDF</a>
+                    </p>
+
+                    <p>
+                        <b>McGuire, A.M.</b>, Lane, C.S., Roucoux, K.H., Lawson, I.T.,
+                        Koutsodendris, A., Pross, J., Margari, V., Tzedakis, P.C. (2024).
+                        Campanian Ignimbrite tephra reveals asynchronous vegetation
+                        responses to abrupt climate change in the eastern Mediterranean region.
+                        <i>Quaternary Science Reviews</i> |
+                        <a href="https://doi.org/10.1016/j.quascirev.2024.108714">DOI</a> |
+                        <a href="https://amy-mcg.github.io/Papers/1-s2.0-S0277379124002154-main.pdf">PDF</a>
+                    </p>
+
+                    <p>
+                        Kearney, R.J., Albert, P.G., Staff, R.A., Magyari, E.,
+                        Pal, I., Veres, D., Lane, C.S., <b>McGuire, A.M.</b>,
+                        Bronk Ramsey, C. (2024).
+                        At an important tephrostratigraphic crossroads: a detailed
+                        Late Glacial to Early Holocene cryptotephra stratigraphy
+                        from two lake records in the Carpathian Mountains, Romania.
+                        <i>Quaternary Science Reviews</i> |
+                        <a href="https://doi.org/10.1016/j.quascirev.2024.108558">DOI</a> |
+                        <a href="https://amy-mcg.github.io/Papers/Kearney_2024.pdf">PDF</a>
+                    </p>
+
+                    <p>
+                        <b>McGuire, A.M.</b>, Lane, C.S., Roucoux, K.H.,
+                        Albert, P.G., Kearney, R. (2022).
+                        The dating and correlation of an eastern Mediterranean lake
+                        sediment sequence: a 46–4 ka tephrostratigraphy for Ioannina (NW Greece).
+                        <i>Journal of Quaternary Science</i> |
+                        <a href="https://doi.org/10.1002/jqs.3452">DOI</a> |
+                        <a href="https://amy-mcg.github.io/Papers/McGuire_2022.pdf">PDF</a>
+                    </p>
+
+                </div>
+            </details>
+
+
+            <!-- PREPRINTS -->
+
+            <details class="publication-dropdown">
+                <summary>Preprints</summary>
+
+                <div class="publication-list">
+
+                    <p>
+                        Heaton, T., Wilkinson-Rowe, E., Krüger, L., Bard, E.,
+                        Lane, C., <b>McGuire, A.</b>, Robson, T.,
+                        Nakagawa, T., Seddon, A. (2026).
+                        Reduced geomagnetic shielding increased UV-B radiation
+                        at Earth’s surface during the Laschamps Event.
+                        <i>EarthArXiv</i> |
+                        <a href="https://doi.org/10.31223/X53N31">DOI</a>
+                    </p>
+
+                    <p>
+                        Pollard, O., Barlow, N., Gregoire, L.J., Gomez, N.,
+                        Astfalck, L.C., <b>McGuire, A.</b> (2026).
+                        Identifying the Antarctic melt contribution to Last Interglacial
+                        sea level from Eurasian relative sea-level records.
+                        <i>EarthArXiv</i> |
+                        <a href="https://doi.org/10.31223/X5VF6X">DOI</a>
+                    </p>
+
+                </div>
+            </details>
+
+
+            <!-- DATASETS -->
+
+            <details class="publication-dropdown">
+                <summary>Datasets</summary>
+
+                <div class="publication-list">
+
+                    <p>
+                        <b>McGuire, A.M.</b>, Cartelle, V., Rush, G.,
+                        Busschers, F.S., Cohen, K.M., Hodgson, D.M.,
+                        Barlow, N.L.M.
+                        The RISeR cores: core imaging and laminography.
+                        <i>Zenodo</i> |
+                        <a href="https://doi.org/10.5281/zenodo.15584040">DOI</a>
+                    </p>
+
+                </div>
+            </details>
+
+
+            <!-- THESES -->
+
+            <details class="publication-dropdown">
+                <summary>Theses</summary>
+
+                <div class="publication-list">
+
+                    <p>
+                        <b>McGuire, A.M.</b> (2021).
+                        Resolving abrupt palaeoenvironmental changes in a lake sediment
+                        sequence from Ioannina, northwest Greece.
+                        PhD Thesis, University of Cambridge |
+                        <a href="https://doi.org/10.17863/CAM.66044">View thesis</a>
+                    </p>
+
+                    <p>
+                        <b>McGuire, A.M.</b> (2015).
+                        The potential of cryptotephra as a geochronological tool
+                        in Lukenya Hill cave and Panga ya Saidi rockshelter, east Africa.
+                        MSc Dissertation, University of Manchester |
+                        <a href="https://www.dropbox.com/s/xtk2na2sozxpejd/McGuire_MSc.pdf">View dissertation</a>
+                    </p>
+
+                    <p>
+                        <b>McGuire, A.M.</b> (2014).
+                        Reconstructing Environmental Change in Salt Marshes
+                        at Kouchibouguac, NB, and Covehead Bay, PEI.
+                        BSc Dissertation, University of Manchester |
+                        <a href="https://www.dropbox.com/s/025juxeo2fypvqd/McGuire_BSc.pdf">View dissertation</a>
+                    </p>
+
+                </div>
+            </details>
+
+        </div>
+    </div>
+</section>
 
 <div class = "footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
